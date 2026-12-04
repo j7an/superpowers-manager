@@ -145,6 +145,9 @@ for (const [name, stdout] of [
   ["banner before the array", "Checking plugins...\n[]"],
   ["duplicate key", '[{"id":"a@b","id":"c@d"}]'],
   ["non-object entry", "[null]"],
+  ["missing id", '[{"version":"1.0.0","scope":"user","enabled":true}]'],
+  ["missing version", '[{"id":"x@y","scope":"user","enabled":true}]'],
+  ["missing scope", '[{"id":"x@y","version":"1.0.0","enabled":true}]'],
   [
     "string enabled",
     '[{"id":"x@y","version":"1.0.0","scope":"user","enabled":"true","installPath":"/p"}]',
