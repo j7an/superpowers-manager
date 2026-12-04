@@ -88,7 +88,6 @@ void test("parsePluginList keeps documented fields and counts load errors", () =
         version: "6.4.1+manager.abc1234",
         scope: "user",
         enabled: true,
-        installPath: "/c/p",
         errorCount: 2,
       },
       {
@@ -96,7 +95,45 @@ void test("parsePluginList keeps documented fields and counts load errors", () =
         version: "1.0.0",
         scope: "project",
         enabled: false,
-        installPath: "/c/q",
+        errorCount: 0,
+      },
+    ],
+  );
+});
+
+// Shape of `claude plugin list --json` built-in entries, first seen in 2.1.332.
+void test("parsePluginList accepts built-in entries that carry no installPath", () => {
+  assert.deepEqual(
+    parsePluginList(
+      JSON.stringify([
+        {
+          id: "cc-plugin-agents-md@builtin",
+          version: "unknown",
+          scope: "user",
+          enabled: true,
+          hasUserConfig: true,
+        },
+        {
+          id: "cc-plugin-privacy@builtin",
+          version: "unknown",
+          scope: "user",
+          enabled: true,
+        },
+      ]),
+    ),
+    [
+      {
+        id: "cc-plugin-agents-md@builtin",
+        version: "unknown",
+        scope: "user",
+        enabled: true,
+        errorCount: 0,
+      },
+      {
+        id: "cc-plugin-privacy@builtin",
+        version: "unknown",
+        scope: "user",
+        enabled: true,
         errorCount: 0,
       },
     ],
@@ -108,10 +145,9 @@ for (const [name, stdout] of [
   ["banner before the array", "Checking plugins...\n[]"],
   ["duplicate key", '[{"id":"a@b","id":"c@d"}]'],
   ["non-object entry", "[null]"],
-  [
-    "missing installPath",
-    '[{"id":"x@y","version":"1.0.0","scope":"user","enabled":true}]',
-  ],
+  ["missing id", '[{"version":"1.0.0","scope":"user","enabled":true}]'],
+  ["missing version", '[{"id":"x@y","scope":"user","enabled":true}]'],
+  ["missing scope", '[{"id":"x@y","version":"1.0.0","enabled":true}]'],
   [
     "string enabled",
     '[{"id":"x@y","version":"1.0.0","scope":"user","enabled":"true","installPath":"/p"}]',

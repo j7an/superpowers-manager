@@ -23,7 +23,6 @@ export interface ClaudeCodePlugin {
   readonly version: string;
   readonly scope: string;
   readonly enabled: boolean;
-  readonly installPath: string;
   readonly errorCount: number;
 }
 
@@ -86,13 +85,12 @@ function listEntries(
 
 export function parsePluginList(stdout: string): ClaudeCodePlugin[] {
   return listEntries(stdout, "Claude Code plugin list").map((entry) => {
-    const { id, version, scope, enabled, installPath, errors } = entry;
+    const { id, version, scope, enabled, errors } = entry;
     if (
       typeof id !== "string" ||
       typeof version !== "string" ||
       typeof scope !== "string" ||
       typeof enabled !== "boolean" ||
-      typeof installPath !== "string" ||
       (errors !== undefined && !Array.isArray(errors))
     )
       throw new SafetyError(
@@ -104,7 +102,6 @@ export function parsePluginList(stdout: string): ClaudeCodePlugin[] {
       version,
       scope,
       enabled,
-      installPath,
       errorCount: errors === undefined ? 0 : errors.length,
     };
   });
