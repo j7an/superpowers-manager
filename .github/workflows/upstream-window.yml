@@ -25,7 +25,7 @@ jobs:
           egress-policy: audit
       - name: Compute the Superpowers release window
         id: window
-        uses: j7an/shared-workflows/actions/release-window@e9e8d55c8c556322b22c330fec2d974a0f17c04e # v4.13.1
+        uses: j7an/shared-workflows/actions/release-window@7afaae3b83a22117b1e688f3d583cf264695a448 # v4.13.2
         with:
           git-url: https://github.com/obra/superpowers
           window-days: "90"
