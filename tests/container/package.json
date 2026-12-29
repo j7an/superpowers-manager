@@ -4,10 +4,10 @@
   "type": "module",
   "version": "0.0.0",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.347",
-    "@earendil-works/pi-coding-agent": "1.10.0",
-    "@opencode/cli": "2.5.1",
-    "@openai/codex": "0.177.4",
+    "@anthropic-ai/claude-code": "2.1.354",
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@opencode/cli": "2.6.6",
+    "@openai/codex": "0.179.0",
     "opencode-ai": "1.19.6"
   }
 }
